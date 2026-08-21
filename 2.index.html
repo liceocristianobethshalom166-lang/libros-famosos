@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookHub | Libros Famosos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 70px;
+            background: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #263244;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #f59e0b;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #f59e0b;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(15, 23, 42, .65),
+                    rgba(15, 23, 42, .9)
+                ),
+                url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=90");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f59e0b;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            background: #f59e0b;
+            border: none;
+            color: #111827;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #d97706;
+            color: white;
+        }
+
+        /* ================= TITULO ================= */
+
+        .titulo {
+            text-align: center;
+            padding: 55px 20px 25px;
+        }
+
+        .titulo h2 {
+            font-size: 38px;
+        }
+
+        .titulo p {
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        /* ================= BUSCADOR ================= */
+
+        .buscador {
+            width: 90%;
+            max-width: 700px;
+            margin: 20px auto 40px;
+            display: flex;
+        }
+
+        .buscador input {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            outline: none;
+            background: #1e293b;
+            color: white;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+
+        .buscador button {
+            padding: 16px 25px;
+            border: none;
+            background: #f59e0b;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ================= LIBROS ================= */
+
+        .libros {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 70px;
+        }
+
+        .libro {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .libro:hover {
+            transform: translateY(-8px);
+            border-color: #f59e0b;
+            box-shadow: 0 15px 30px rgba(245, 158, 11, .15);
+        }
+
+        .libro img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+
+        .contenido {
+            padding: 20px;
+        }
+
+        .contenido h3 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .autor {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .genero {
+            display: inline-block;
+            background: #334155;
+            color: #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contenido p {
+            color: #94a3b8;
+            line-height: 1.5;
+            min-height: 70px;
+        }
+
+        .estrellas {
+            color: #fbbf24;
+            margin: 12px 0;
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 11px;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .info {
+            background: #f59e0b;
+            color: #111827;
+        }
+
+        .favorito {
+            background: #334155;
+            color: white;
+        }
+
+        .favorito:hover {
+            background: #475569;
+        }
+
+        /* ================= ESTADISTICAS ================= */
+
+        .estadisticas {
+            background: #111827;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            padding: 60px 5%;
+            gap: 30px;
+        }
+
+        .estadistica h2 {
+            color: #f59e0b;
+            font-size: 40px;
+        }
+
+        .estadistica p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #080d17;
+            color: #64748b;
+        }
+
+        footer strong {
+            color: #f59e0b;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .estadisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .estadisticas {
+                grid-template-columns: 1fr;
+            }
+
+            .buscador {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .buscador input,
+            .buscador button {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        📚 Book<span>Hub</span>
+    </div>
+
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#libros">Libros</a></li>
+        <li><a href="#estadisticas">Estadísticas</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="inicio">
+
+    <div>
+
+        <h1>
+            Descubre los <span>Grandes Libros</span>
+        </h1>
+
+        <p>
+            Explora algunos de los libros más famosos de la historia.
+        </p>
+
+        <button onclick="irLibros()">
+            📖 Explorar libros
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TITULO ================= -->
+
+<section class="titulo" id="libros">
+
+    <h2>📚 Libros más famosos</h2>
+
+    <p>
+        Grandes historias, autores y clásicos de la literatura.
+    </p>
+
+</section>
+
+
+<!-- ================= BUSCADOR ================= -->
+
+<div class="buscador">
+
+    <input
+        type="text"
+        id="buscar"
+        placeholder="Buscar libro o autor..."
+        onkeyup="buscarLibros()"
+    >
+
+    <button>
+        🔎 Buscar
+    </button>
+
+</div>
+
+
+<!-- ================= LIBROS ================= -->
+
+<section class="libros" id="listaLibros">
+
+
+    <!-- LIBRO 1 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Don Quijote de la Mancha</h3>
+
+            <div class="autor">
+                Miguel de Cervantes
+            </div>
+
+            <span class="genero">
+                Clásico
+            </span>
+
+            <p>
+                Una de las obras más importantes de la literatura
+                española y universal.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Don Quijote de la Mancha')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 2 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Harry Potter</h3>
+
+            <div class="autor">
+                J. K. Rowling
+            </div>
+
+            <span class="genero">
+                Fantasía
+            </span>
+
+            <p>
+                La historia de un joven mago que descubre
+                un mundo completamente diferente.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Harry Potter')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 3 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>El Señor de los Anillos</h3>
+
+            <div class="autor">
+                J. R. R. Tolkien
+            </div>
+
+            <span class="genero">
+                Fantasía
+            </span>
+
+            <p>
+                Una gran aventura en la Tierra Media para
+                destruir el poderoso Anillo Único.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('El Señor de los Anillos')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 4 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>El Principito</h3>
+
+            <div class="autor">
+                Antoine de Saint-Exupéry
+            </div>
+
+            <span class="genero">
+                Literatura
+            </span>
+
+            <p>
+                Una historia aparentemente sencilla que contiene
+                grandes reflexiones sobre la vida.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('El Principito')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 5 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>1984</h3>
+
+            <div class="autor">
+                George Orwell
+            </div>
+
+            <span class="genero">
+                Distopía
+            </span>
+
+            <p>
+                Una sociedad controlada por un régimen que vigila
+                constantemente a sus ciudadanos.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('1984')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 6 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Cien años de soledad</h3>
+
+            <div class="autor">
+                Gabriel García Márquez
+            </div>
+
+            <span class="genero">
+                Realismo mágico
+            </span>
+
+            <p>
+                La historia de varias generaciones de una familia
+                en el pueblo de Macondo.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Cien años de soledad')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 7 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Orgullo y prejuicio</h3>
+
+            <div class="autor">
+                Jane Austen
+            </div>
+
+            <span class="genero">
+                Romance
+            </span>
+
+            <p>
+                Una historia clásica sobre amor, sociedad,
+                orgullo y prejuicios.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Orgullo y prejuicio')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 8 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Drácula</h3>
+
+            <div class="autor">
+                Bram Stoker
+            </div>
+
+            <span class="genero">
+                Terror
+            </span>
+
+            <p>
+                El clásico relato del famoso conde vampiro
+                de Transilvania.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Drácula')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 9 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1495640452828-3df6795cf69b?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>Moby-Dick</h3>
+
+            <div class="autor">
+                Herman Melville
+            </div>
+
+            <span class="genero">
+                Aventura
+            </span>
+
+            <p>
+                Una extraordinaria aventura marítima en busca
+                de una enorme ballena blanca.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('Moby-Dick')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIBRO 10 -->
+
+    <div class="libro">
+
+        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=700&q=80">
+
+        <div class="contenido">
+
+            <h3>La Odisea</h3>
+
+            <div class="autor">
+                Homero
+            </div>
+
+            <span class="genero">
+                Épico
+            </span>
+
+            <p>
+                El viaje de Odiseo para regresar a su hogar
+                después de la guerra de Troya.
+            </p>
+
+            <div class="estrellas">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <div class="botones">
+
+                <button class="btn info"
+                    onclick="mostrarInfo('La Odisea')">
+                    Ver libro
+                </button>
+
+                <button class="btn favorito"
+                    onclick="favorito(this)">
+                    ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ESTADÍSTICAS ================= -->
+
+<section class="estadisticas" id="estadisticas">
+
+    <div class="estadistica">
+        <h2>10+</h2>
+        <p>Libros</p>
+    </div>
+
+    <div class="estadistica">
+        <h2>10</h2>
+        <p>Autores</p>
+    </div>
+
+    <div class="estadistica">
+        <h2>8+</h2>
+        <p>Géneros</p>
+    </div>
+
+    <div class="estadistica">
+        <h2>5⭐</h2>
+        <p>Valoración</p>
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        📚 <strong>BookHub</strong>
+    </p>
+
+    <p>
+        Descubre grandes historias y autores.
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 BookHub
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    function irLibros() {
+
+        document.getElementById("libros").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    function mostrarInfo(libro) {
+
+        alert(
+            "📚 " + libro +
+            "\n\nEste libro forma parte de la colección BookHub."
+        );
+
+    }
+
+
+    function favorito(boton) {
+
+        if (boton.innerHTML === "❤️") {
+
+            boton.innerHTML = "💛";
+
+        } else {
+
+            boton.innerHTML = "❤️";
+
+        }
+
+    }
+
+
+    function buscarLibros() {
+
+        let texto =
+            document.getElementById("buscar")
+            .value
+            .toLowerCase();
+
+        let libros =
+            document.querySelectorAll(".libro");
+
+        libros.forEach(function(libro) {
+
+            let contenido =
+                libro.innerText.toLowerCase();
+
+            if (contenido.includes(texto)) {
+
+                libro.style.display = "block";
+
+            } else {
+
+                libro.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>
